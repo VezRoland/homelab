@@ -22,6 +22,12 @@ services:
       - traefik.http.routers.backrest.tls=true
       - traefik.http.routers.backrest.tls.certresolver=cloudflare
       - traefik.http.services.backrest.loadbalancer.server.port=9898
+
+      - glance.hide=false
+      - glance.name=Backrest
+      - glance.icon=di:backrest
+      - glance.url=https://${BACKREST_HOSTNAME}
+      - glance.description=Backup solution
     hostname: backrest
 
 networks:

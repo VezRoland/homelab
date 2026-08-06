@@ -16,6 +16,12 @@ services:
       - traefik.http.routers.portainer.tls.certresolver=cloudflare
       - traefik.http.services.portainer.loadbalancer.server.port=9000 
 
+      - glance.hide=false
+      - glance.name=Portainer
+      - glance.icon=si:portainer
+      - glance.url=https://${PORTAINER_HOSTNAME}
+      - glance.description=Container manager
+
 networks:
   traefik:
     external: true

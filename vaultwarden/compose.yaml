@@ -20,6 +20,12 @@ services:
       - traefik.http.routers.vaultwarden.tls=true
       - traefik.http.routers.vaultwarden.tls.certresolver=cloudflare
 
+      - glance.hide=false
+      - glance.name=Vaultwarden
+      - glance.icon=si:vaultwarden
+      - glance.url=https://${VAULTWARDEN_HOSTNAME}
+      - glance.description=Password manager
+
 networks:
   traefik:
     external: true
