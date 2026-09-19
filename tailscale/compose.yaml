@@ -10,7 +10,6 @@ services:
       - TS_AUTHKEY=${TS_AUTHKEY}
       - TS_STATE_DIR=/var/lib/tailscale
       - TS_ACCEPT_DNS=false
-      - TS_EXTRA_ARGS=--advertise-exit-node --advertise-routes=${TS_ADVERTISE_ROUTES}
       - TS_USERSPACE=false
     healthcheck:
       test: [ "CMD", "tailscale", "status" ]

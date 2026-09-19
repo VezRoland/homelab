@@ -11,9 +11,7 @@ services:
       - ./data/work:/opt/adguardhome/work
       - ./data/conf:/opt/adguardhome/conf
     networks:
-      adguard_net:
-        ipv4_address: ${ADGUARDHOME_IPV4_ADDRESS}
-      traefik:
+      - traefik
     labels:
       - traefik.enable=true
       - traefik.docker.network=traefik
@@ -35,14 +33,5 @@ services:
       - glance.description=DNS
 
 networks:
-  adguard_net:
-    driver: macvlan
-    driver_opts:
-      parent: ${ADGUARDHOME_MACVLAN_NETWORK_CARD}
-    ipam:
-      config:
-        - subnet: ${ADGUARDHOME_MACVLAN_SUBNET}
-          gateway: ${ADGUARDHOME_MACVLAN_GATEWAY}
-          ip_range: ${ADGUARDHOME_IPV4_ADDRESS}/32
   traefik:
     external: true
