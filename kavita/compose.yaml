@@ -1,0 +1,29 @@
+services:
+  kavita:
+    container_name: kavita
+    image: jvmilazz0/kavita:latest
+    restart: unless-stopped
+    volumes:
+      - ./data/manga:/manga
+      - ./data/comics:/comics
+      - ./data/books:/books
+      - ./config:/kavita/config
+    networks:
+      - traefik
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.kavita.rule=Host(`${KAVITA_HOSTNAME}`)
+      - traefik.http.routers.kavita.entrypoints=websecure
+      - traefik.http.routers.kavita.tls=true
+      - traefik.http.routers.kavita.tls.certresolver=cloudflare
+      - traefik.http.services.kavita.loadbalancer.server.port=5000
+
+      - glance.hide=false
+      - glance.name=Kavita
+      - glance.icon=sh:kavita
+      - glance.url=https://${KAVITA_HOSTNAME}
+      - glance.description=Reading server
+
+networks:
+  traefik:
+    external: true

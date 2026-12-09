@@ -11,6 +11,7 @@ services:
       - TS_STATE_DIR=/var/lib/tailscale
       - TS_ACCEPT_DNS=false
       - TS_USERSPACE=false
+      - TS_EXTRA_ARGS=--advertise-routes=${TS_ADVERTISE_ROUTES}
     healthcheck:
       test: [ "CMD", "tailscale", "status" ]
       interval: 1m
