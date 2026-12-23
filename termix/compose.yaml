@@ -1,0 +1,45 @@
+services:
+  kavita:
+    container_name: termix
+    image: ghcr.io/termix-ssh/termix:latest
+    restart: unless-stopped
+    volumes:
+      - ./data:/app/data
+    networks:
+      - traefik
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETUID
+      - SETGID
+      - KILL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
+    healthcheck:
+      test: ["CMD", "termix-health"]
+      interval: 30s
+      timeout: 10s
+      start_period: 60s
+      retries: 3
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.termix.rule=Host(`${TERMIX_HOSTNAME}`)
+      - traefik.http.routers.termix.entrypoints=websecure
+      - traefik.http.routers.termix.tls=true
+      - traefik.http.routers.termix.tls.certresolver=cloudflare
+      - traefik.http.services.termix.loadbalancer.server.port=8080
+
+      - glance.hide=false
+      - glance.name=Termix
+      - glance.icon=sh:termix
+      - glance.url=https://${TERMIX_HOSTNAME}
+      - glance.description=Server manager
+
+networks:
+  traefik:
+    external: true
