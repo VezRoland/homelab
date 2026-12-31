@@ -1,0 +1,29 @@
+services:
+  wud:
+    container_name: wud
+    image: getwud/wud:latest
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./data:/store
+    env_file:
+      - .env
+    networks:
+      - traefik
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.wud.rule=Host(`${WUD_HOSTNAME}`)
+      - traefik.http.routers.wud.entrypoints=websecure
+      - traefik.http.routers.wud.tls=true
+      - traefik.http.routers.wud.tls.certresolver=cloudflare
+      - traefik.http.services.wud.loadbalancer.server.port=3000
+
+      - glance.hide=false
+      - glance.name=WUD
+      - glance.icon=di:wud
+      - glance.url=https://${WUD_HOSTNAME}
+      - glance.description=Container update monitoring and automation tool
+
+networks:
+  traefik:
+    external: true
